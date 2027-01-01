@@ -1,2 +1,0 @@
-import {NextResponse} from 'next/server';import {getUser} from '@/lib/auth';import {db} from '@/lib/db';import {jsonError} from '@/lib/http';type C={params:Promise<{id:string}>};
-export async function GET(_:Request,{params}:C){const u=await getUser();if(!u)return jsonError('Unauthorized',401);const {id}=await params;const e=await db.webhookEvent.findFirst({where:{id,endpoint:{userId:u.id}},include:{endpoint:{select:{id:true,name:true,token:true}}}});if(!e)return jsonError('Event not found',404);return NextResponse.json(e);}
