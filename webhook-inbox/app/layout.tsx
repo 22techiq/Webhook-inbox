@@ -1,0 +1,5 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+export const metadata:Metadata={title:'Webhook Inbox by McOwino',description:'A secure, real-time webhook inbox for developers and teams.',applicationName:'Webhook Inbox by McOwino',authors:[{name:'McOwino'}],robots:{index:false,follow:false},manifest:'/manifest.webmanifest',icons:{icon:'/icon.svg',apple:'/icon.svg'},openGraph:{title:'Webhook Inbox by McOwino',description:'Your webhooks. One inbox. Complete visibility.',type:'website',url:'https://22webhook-inbox.vercel.app'},twitter:{card:'summary',title:'Webhook Inbox by McOwino',description:'Your webhooks. One inbox. Complete visibility.'}};
+export const viewport:Viewport={themeColor:'#08111f',width:'device-width',initialScale:1,maximumScale:1};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}<script dangerouslySetInnerHTML={{__html:`if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}`}} /></body></html>}
