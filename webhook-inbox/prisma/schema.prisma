@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  endpoints    Endpoint[]
+  @@index([createdAt])
+}
+
+model Endpoint {
+  id        String   @id @default(cuid())
+  name      String
+  token     String   @unique
+  secretHash String?
+  enabled   Boolean  @default(true)
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events    WebhookEvent[]
+  @@index([userId, createdAt])
+}
+
+model WebhookEvent {
+  id         String   @id @default(cuid())
+  endpointId String
+  method     String
+  path       String
+  query      Json
+  headers    Json
+  bodyText   String   @db.Text
+  contentType String?
+  sourceIp   String?
+  userAgent  String?
+  statusCode Int      @default(202)
+  createdAt  DateTime @default(now())
+  endpoint   Endpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  @@index([endpointId, createdAt])
+  @@index([createdAt])
+}
